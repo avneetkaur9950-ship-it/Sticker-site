@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StickerHype | Express Your Vibe</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;500;600&family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader-container">
+        <div class="loader">
+            <div class="sticker-spin"></div>
+            <p>Loading Hype...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">StickerHype <i class="fa-solid fa-bolt"></i></div>
+        
+        <div class="search-bar">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="searchInput" placeholder="Find your vibe...">
+        </div>
+
+        <div class="nav-icons">
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fa-solid fa-moon"></i>
+            </div>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span class="badge" id="cartCount">0</span>
+            </div>
+            <div class="admin-toggle" onclick="toggleAdmin()">
+                <i class="fa-solid fa-gear"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>Express Your <span class="gradient-text">Mood</span> with Stickers 💕</h1>
+            <p>Premium, waterproof, and uniquely you. Decorate your laptop, journal, or wall.</p>
+            <button class="cta-btn" onclick="document.getElementById('products').scrollIntoView({behavior: 'smooth'})">Shop Now</button>
+        </div>
+        <div class="hero-blobs">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="products">
+        
+        <!-- Category Filters -->
+        <div class="filter-container">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="cute">Cute</button>
+            <button class="filter-btn" data-category="funny">Funny</button>
+            <button class="filter-btn" data-category="romantic">Romantic</button>
+            <button class="filter-btn" data-category="baddie">Baddie</button>
+            <button class="filter-btn" data-category="trending">Trending</button>
+        </div>
+
+        <!-- Admin Panel (Hidden by default) -->
+        <div class="admin-panel" id="adminPanel">
+            <h3><i class="fa-solid fa-plus-circle"></i> Add New Sticker</h3>
+            <form id="addStickerForm">
+                <input type="text" id="newName" placeholder="Sticker Name" required>
+                <select id="newCategory" required>
+                    <option value="cute">Cute</option>
+                    <option value="funny">Funny</option>
+                    <option value="romantic">Romantic</option>
+                    <option value="baddie">Baddie</option>
+                    <option value="trending">Trending</option>
+                </select>
+                <input type="number" id="newPrice" placeholder="Price ($)" step="0.01" required>
+                <input type="text" id="newImage" placeholder="Image URL" required>
+                <button type="submit">Add to Store</button>
+            </form>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="product-grid" id="productGrid">
+            <!-- JS will inject items here -->
+        </div>
+    </main>
+
+<!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3>StickerHype</h3>
+                <p>Making the world cuter, one sticker at a time.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Follow Us</h4>
+                <div class="socials">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="#"><i class="fa-brands fa-pinterest"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            &copy; 2023 StickerHype. Designed for Virality.
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal-overlay" id="cartModal">
+        <div class="cart-modal glass">
+            <div class="cart-header">
+                <h2>Your Hype Cart 🛍️</h2>
+                <span class="close-btn" onclick="toggleCart()">&times;</span>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-msg">Your cart is empty :(</p>
+            </div>
+            <div class="cart-footer">
+                <h3>Total: $<span id="cartTotal">0.00</span></h3>
+                <button class="checkout-btn" onclick="checkout()">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Preview Modal -->
+    <div class="modal-overlay" id="previewModal">
+        <div class="preview-modal glass">
+            <span class="close-btn" onclick="closePreview()">&times;</span>
+            <div class="preview-content">
+                <img src="" alt="" id="previewImg">
+                <div class="preview-details">
+                    <h2 id="previewTitle">Sticker Name</h2>
+                    <div class="rating" id="previewRating"></div>
+                    <p id="previewDesc">High-quality vinyl sticker.</p>
+                    <h3 id="previewPrice">$0.00</h3>
+                    <button class="add-btn" id="previewAddBtn">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
